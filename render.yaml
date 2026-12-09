@@ -2,8 +2,8 @@ services:
   - type: web
     name: canopy-solar-api
     runtime: node
-    plan: starter
-    buildCommand: npm install && npm run build -w @solar/core && npm run build -w backend
+    plan: free
+    buildCommand: npm install --include=dev && npm run build -w @solar/core && npm run build -w backend
     startCommand: npm run start -w backend
     healthCheckPath: /health
     envVars:
@@ -11,6 +11,10 @@ services:
         value: production
       - key: PORT
         value: 4000
+      - key: TRUST_PROXY_HOPS
+        value: 1
+      - key: GEOCODER_USER_AGENT
+        value: CanopySolar/1.0
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
